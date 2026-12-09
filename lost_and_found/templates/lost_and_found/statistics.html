@@ -1,157 +1,95 @@
 {% extends "lost_and_found/base.html" %}
-{% load static %}
 
 {% block title %}Статистика{% endblock %}
 
 {% block content %}
-<h1 class="mb-4"><i class="bi bi-bar-chart-line"></i> Статистика объявлений</h1>
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4"><i class="bi bi-pie-chart"></i> Дашборд статистики</h2>
 
-<div class="row g-4">
-    # Гистограмма: объявления по видам животных 
-    <div class="col-md-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-primary text-white">
-                <i class="bi bi-paw"></i> Объявления по видам животных
+    <!-- ВЕРХНИЙ РЯД: ТРИ КАРТОЧКИ С ЦИФРАМИ -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75">Всего объявлений</h6>
+                    <h2 class="mb-0 fw-bold text-white">{{ total_listings }}</h2>
+                </div>
             </div>
-            <div class="card-body">
-                <canvas id="speciesChart" height="220"></canvas>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75">Активных сейчас</h6>
+                    <h2 class="mb-0 fw-bold text-white">{{ active_listings }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-danger text-white shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75">Потеряно питомцев</h6>
+                    <h2 class="mb-0 fw-bold text-white">{{ lost_listings }}</h2>
+                </div>
             </div>
         </div>
     </div>
 
-    # Круговая: тип объявлений 
-    <div class="col-md-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-success text-white">
-                <i class="bi bi-pie-chart"></i> Потеряно / Найдено
-            </div>
-            <div class="card-body">
-                <canvas id="typeChart" height="220"></canvas>
-            </div>
-        </div>
-    </div>
-
-    # Гистограмма: статусы 
-    <div class="col-md-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-warning text-dark">
-                <i class="bi bi-flag"></i> Статусы объявлений
-            </div>
-            <div class="card-body">
-                <canvas id="statusChart" height="220"></canvas>
-            </div>
-        </div>
-    </div>
-
-    # Топ-5 городов 
-    <div class="col-md-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-info text-dark">
-                <i class="bi bi-geo-alt"></i> Топ-5 городов
-            </div>
-            <div class="card-body">
-                <canvas id="citiesChart" height="220"></canvas>
-            </div>
-        </div>
-    </div>
-
-    # Линия: динамика за 30 дней 
-    <div class="col-12">
-        <div class="card shadow-sm">
-            <div class="card-header bg-dark text-white">
-                <i class="bi bi-graph-up"></i> Динамика за последние 30 дней
-            </div>
-            <div class="card-body">
-                <canvas id="dailyChart" height="120"></canvas>
+    <!-- НИЖНИЙ РЯД: ГРАФИК -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="m-0 fw-bold text-dark">Объявления по видам животных</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 400px;">
+                        <canvas id="speciesChart"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-{{ species_labels|json_script:"species-labels" }}
-{{ species_data|json_script:"species-data" }}
-{{ type_labels|json_script:"type-labels" }}
-{{ type_data|json_script:"type-data" }}
-{{ status_labels|json_script:"status-labels" }}
-{{ status_data|json_script:"status-data" }}
-{{ cities_labels|json_script:"cities-labels" }}
-{{ cities_data|json_script:"cities-data" }}
-{{ daily_labels|json_script:"daily-labels" }}
-{{ daily_data|json_script:"daily-data" }}
+<!-- Передача данных из Django в JS -->
+{{ labels|json_script:"labels" }}
+{{ data|json_script:"data" }}
 
+<!-- Библиотека Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script>
-    const read = (id) => JSON.parse(document.getElementById(id).textContent);
 
-    // 1. Гистограмма по видам
-    new Chart(document.getElementById('speciesChart'), {
+<script>
+    const ctx = document.getElementById('speciesChart').getContext('2d');
+    new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: read('species-labels'),
+            labels: JSON.parse(document.getElementById('labels').textContent),
             datasets: [{
                 label: 'Количество объявлений',
-                data: read('species-data'),
-                backgroundColor: 'rgba(13, 110, 253, 0.7)',
-                borderColor: 'rgba(13, 110, 253, 1)',
-                borderWidth: 1
+                data: JSON.parse(document.getElementById('data').textContent),
+                backgroundColor: [
+                    'rgba(13, 110, 253, 0.8)',  // синий
+                    'rgba(25, 135, 84, 0.8)',   // зеленый
+                    'rgba(220, 53, 69, 0.8)',   // красный
+                    'rgba(255, 193, 7, 0.8)',   // желтый
+                    'rgba(13, 202, 240, 0.8)'   // голубой
+                ],
+                borderWidth: 1,
+                borderRadius: 5
             }]
         },
-        options: { responsive: true, plugins: { legend: { display: false } } }
-    });
-
-    // 2. Круговая по типу
-    new Chart(document.getElementById('typeChart'), {
-        type: 'doughnut',
-        data: {
-            labels: read('type-labels'),
-            datasets: [{
-                data: read('type-data'),
-                backgroundColor: ['#dc3545', '#198754']
-            }]
-        }
-    });
-
-    // 3. Статусы
-    new Chart(document.getElementById('statusChart'), {
-        type: 'bar',
-        data: {
-            labels: read('status-labels'),
-            datasets: [{
-                label: 'Количество',
-                data: read('status-data'),
-                backgroundColor: ['#0d6efd', '#6c757d', '#ffc107']
-            }]
-        },
-        options: { indexAxis: 'y', plugins: { legend: { display: false } } }
-    });
-
-    // 4. Топ городов
-    new Chart(document.getElementById('citiesChart'), {
-        type: 'bar',
-        data: {
-            labels: read('cities-labels'),
-            datasets: [{
-                label: 'Объявлений',
-                data: read('cities-data'),
-                backgroundColor: 'rgba(13, 202, 240, 0.7)'
-            }]
-        },
-        options: { plugins: { legend: { display: false } } }
-    });
-
-    // 5. Динамика по дням
-    new Chart(document.getElementById('dailyChart'), {
-        type: 'line',
-        data: {
-            labels: read('daily-labels'),
-            datasets: [{
-                label: 'Новых объявлений в день',
-                data: read('daily-data'),
-                borderColor: '#212529',
-                backgroundColor: 'rgba(33, 37, 41, 0.15)',
-                fill: true,
-                tension: 0.3
-            }]
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
         }
     });
 </script>
