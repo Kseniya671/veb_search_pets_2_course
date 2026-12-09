@@ -3,73 +3,76 @@
 {% block title %}{{ listing.animal }}{% endblock %}
 
 {% block content %}
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">
-                        {{ listing.get_listing_type_display }}: {{ listing.animal }}
-                    </h3>
-                </div>
-                <div class="card-body">
-                    
-                    {% if listing.images.all %}
-                        <div class="row justify-content-center mb-4">
-                            {% for img in listing.images.all %}
-                                <div class="col-6 col-md-4 col-lg-3 mb-3">
-                                    <img src="{{ img.image.url }}" class="img-fluid rounded shadow-sm w-100" alt="Фото {{ listing.animal }}" style="height: 200px; object-fit: cover;">
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h3 class="mb-0">
+                            {{ listing.get_listing_type_display }}: {{ listing.animal }}
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        {% if listing.images.all %}
+                            <div class="row justify-content-center mb-4">
+                                {% for img in listing.images.all %}
+                                    <div class="col-6 col-md-4 col-lg-3 mb-3">
+                                        <img src="{{ img.image.url }}" class="img-fluid rounded shadow-sm w-100" alt="Фото {{ listing.animal }}" style="height: 200px; object-fit: cover;">
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
 
-                    <p class="fs-5 text-muted">
-                        <i class="bi bi-geo-alt-fill"></i> Город: {{ listing.location }}
-                    </p>
-                    
-                    <hr>
-                    
-                    <h5>Описание:</h5>
-                    <p>{{ listing.description|linebreaks }}</p>
-                    
-                    <h5 class="mt-4">Характеристики животного:</h5>
-                    <ul class="list-group mb-3">
-                        <li class="list-group-item">
-                            <strong>Вид и порода:</strong> {{ listing.animal.species }} ({{ listing.animal.breed }})
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Пол:</strong> 
-                            {% if listing.animal.sex == 'M' %}
-                                <i class="bi bi-gender-male"></i> Мальчик
-                            {% elif listing.animal.sex == 'F' %}
-                                <i class="bi bi-gender-female"></i> Девочка
-                            {% else %}
-                                <i class="bi bi-question-circle"></i> Неизвестно
-                            {% endif %}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Возраст:</strong> {{ listing.animal.age_text }}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Окрас:</strong> {{ listing.animal.color|default:"Не указан" }}
-                        </li>
-                        <li class="list-group-item">
-                            <strong>Особые приметы:</strong> {{ listing.animal.special_marks|default:"Не указаны" }}
-                        </li>
-                    </ul>
-                    
-                    <hr>
-                    
-                    <p class="text-muted small">
-                        <i class="bi bi-calendar-event"></i> Дата создания: {{ listing.created_at|date:"d M Y, H:i" }}
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="{% url 'lost_and_found:listing_list' %}" class="btn btn-secondary">
-                        <i class="bi bi-arrow-left"></i> Назад к ленте
-                    </a>
+                        <p class="fs-5 text-muted">
+                            <i class="bi bi-geo-alt-fill"></i> Город: {{ listing.location }}
+                        </p>
+                        
+                        <hr>
+                        
+                        <h5>Описание:</h5>
+                        <p>{{ listing.description|linebreaks }}</p>
+                        
+                        <h5 class="mt-4">Характеристики животного:</h5>
+                        <ul class="list-group mb-3 shadow-sm border-0">
+                            <li class="list-group-item">
+                                <strong>Вид и порода:</strong> {{ listing.animal.species }} ({{ listing.animal.breed }})
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Пол:</strong> 
+                                {% if listing.animal.sex == 'M' %}
+                                    <i class="bi bi-gender-male"></i> Мальчик
+                                {% elif listing.animal.sex == 'F' %}
+                                    <i class="bi bi-gender-female"></i> Девочка
+                                {% else %}
+                                    <i class="bi bi-question-circle"></i> Неизвестно
+                                {% endif %}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Возраст:</strong> {{ listing.animal.age_text }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Окрас:</strong> {{ listing.animal.color|default:"Не указан" }}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Особые приметы:</strong> {{ listing.animal.special_marks|default:"Не указаны" }}
+                            </li>
+                        </ul>
+                        
+                        <hr>
+                        
+                        <p class="text-muted small">
+                            <i class="bi bi-calendar-event"></i> Дата создания: {{ listing.created_at|date:"d M Y, H:i" }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="{% url 'lost_and_found:listing_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Назад к ленте
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</section>
 {% endblock %}

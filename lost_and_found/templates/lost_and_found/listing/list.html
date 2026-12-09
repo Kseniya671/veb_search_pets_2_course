@@ -1,52 +1,58 @@
 {% extends "lost_and_found/base.html" %}
 
+{% block title %}Лента объявлений{% endblock %}
+
 {% block content %}
-    <h1 class="mb-4">Лента объявлений</h1>
-    
-    <div class="row">
-        {% for listing in listings %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    
-                    {% with primary_image=listing.images.first %}
-                        {% if primary_image and primary_image.image %}
-                            <img src="{{ primary_image.image.url }}" class="card-img-top" alt="{{ listing.animal }}" style="height: 200px; object-fit: cover;">
-                        {% endif %}
-                    {% endwith %}
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Лента объявлений</h2>
+        </div>
 
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="text-decoration-none">
-                                {{ listing.get_listing_type_display }}: {{ listing.animal }}
-                            </a>
-                        </h5>
+        <div class="row">
+            {% for listing in listings %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
                         
-                        {% if listing.listing_type == 'LOST' %}
-                            <span class="badge bg-danger mb-2">Потеряно</span>
-                        {% else %}
-                            <span class="badge bg-success mb-2">Найдено</span>
-                        {% endif %}
+                        {% with primary_image=listing.images.first %}
+                            {% if primary_image and primary_image.image %}
+                                <img src="{{ primary_image.image.url }}" class="card-img-top" alt="{{ listing.animal }}" style="height: 200px; object-fit: cover;">
+                            {% endif %}
+                        {% endwith %}
 
-                        <p class="card-text text-muted small mb-1">
-                            <i class="bi bi-geo-alt"></i> {{ listing.location }} | 
-                            <i class="bi bi-calendar"></i> {{ listing.created_at|date:"d M Y" }}
-                        </p>
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="text-decoration-none">
+                                    {{ listing.get_listing_type_display }}: {{ listing.animal }}
+                                </a>
+                            </h5>
+                            
+                            {% if listing.listing_type == 'LOST' %}
+                                <span class="badge bg-danger mb-2">Потеряно</span>
+                            {% else %}
+                                <span class="badge bg-success mb-2">Найдено</span>
+                            {% endif %}
 
-                        <p class="text-muted small mb-1">
-                            <i class="bi bi-exclamation-circle"></i> Приметы: {{ listing.animal.special_marks|default:"Не указаны" }}
-                        </p>
-
-                        <p class="card-text mt-3">{{ listing.description|truncatewords:10 }}</p>
-                    </div>
-                    <div class="card-footer bg-transparent">
-                        <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="btn btn-primary btn-sm w-100">
-                            Подробнее <i class="bi bi-arrow-right"></i>
-                        </a>
+                            <p class="card-text text-muted small mb-1">
+                                <i class="bi bi-geo-alt"></i> {{ listing.location }} | 
+                                <i class="bi bi-calendar"></i> {{ listing.created_at|date:"d M Y" }}
+                            </p>
+                            <p class="text-muted small mb-1">
+                                <i class="bi bi-exclamation-circle"></i> Приметы: {{ listing.animal.special_marks|default:"Не указаны" }}
+                            </p>
+                            <p class="card-text mt-3">{{ listing.description|truncatewords:10 }}</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="btn btn-primary btn-sm w-100">
+                                Подробнее <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        {% empty %}
-            <div class="alert alert-info">Объявлений пока нет.</div>
-        {% endfor %}
+            {% empty %}
+                <div class="alert alert-info">Объявлений пока нет.</div>
+            {% endfor %}
+        </div>
     </div>
+</section>
 {% endblock %}

@@ -1,61 +1,62 @@
 {% extends "lost_and_found/base.html" %}
+{% load static %}
 
 {% block title %}Статистика{% endblock %}
 
 {% block content %}
-<div class="container mt-4 mb-5">
-    <h2 class="mb-4"><i class="bi bi-pie-chart"></i> Дашборд статистики</h2>
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Дашборд статистики</h2>
+        </div>
 
-    <!-- ВЕРХНИЙ РЯД: ТРИ КАРТОЧКИ С ЦИФРАМИ -->
-    <div class="row mb-4">
-        <div class="col-md-4">
-            <div class="card bg-primary text-white shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-uppercase mb-2 text-white opacity-75">Всего объявлений</h6>
-                    <h2 class="mb-0 fw-bold text-white">{{ total_listings }}</h2>
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase mb-2 text-white opacity-75">Всего объявлений</h6>
+                        <h2 class="mb-0 fw-bold text-white">{{ total_listings }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase mb-2 text-white opacity-75">Активных сейчас</h6>
+                        <h2 class="mb-0 fw-bold text-white">{{ active_listings }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-danger text-white shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="text-uppercase mb-2 text-white opacity-75">Потеряно питомцев</h6>
+                        <h2 class="mb-0 fw-bold text-white">{{ lost_listings }}</h2>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card bg-success text-white shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-uppercase mb-2 text-white opacity-75">Активных сейчас</h6>
-                    <h2 class="mb-0 fw-bold text-white">{{ active_listings }}</h2>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card bg-danger text-white shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-uppercase mb-2 text-white opacity-75">Потеряно питомцев</h6>
-                    <h2 class="mb-0 fw-bold text-white">{{ lost_listings }}</h2>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- НИЖНИЙ РЯД: ГРАФИК -->
-    <div class="row">
-        <div class="col-12">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-white py-3">
-                    <h5 class="m-0 fw-bold text-dark">Объявления по видам животных</h5>
-                </div>
-                <div class="card-body">
-                    <div style="height: 400px;">
-                        <canvas id="speciesChart"></canvas>
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="m-0 fw-bold text-dark">Объявления по видам животных</h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="height: 400px;">
+                            <canvas id="speciesChart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
-<!-- Передача данных из Django в JS -->
 {{ labels|json_script:"labels" }}
 {{ data|json_script:"data" }}
 
-<!-- Библиотека Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <script>
@@ -68,11 +69,11 @@
                 label: 'Количество объявлений',
                 data: JSON.parse(document.getElementById('data').textContent),
                 backgroundColor: [
-                    'rgba(13, 110, 253, 0.8)',  // синий
-                    'rgba(25, 135, 84, 0.8)',   // зеленый
-                    'rgba(220, 53, 69, 0.8)',   // красный
-                    'rgba(255, 193, 7, 0.8)',   // желтый
-                    'rgba(13, 202, 240, 0.8)'   // голубой
+                    'rgba(13, 110, 253, 0.8)',
+                    'rgba(25, 135, 84, 0.8)',
+                    'rgba(220, 53, 69, 0.8)',
+                    'rgba(255, 193, 7, 0.8)',
+                    'rgba(13, 202, 240, 0.8)'
                 ],
                 borderWidth: 1,
                 borderRadius: 5
@@ -81,15 +82,8 @@
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { stepSize: 1 }
-                }
-            }
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
         }
     });
 </script>

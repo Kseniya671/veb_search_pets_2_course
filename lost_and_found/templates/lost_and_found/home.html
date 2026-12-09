@@ -4,85 +4,86 @@
 
 {% block content %}
 
-<!-- БЛОК ИЗ ANYAR: Hero-секция -->
-<div class="p-5 mb-4 bg-primary text-white rounded-3 shadow" style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
-    <div class="container-fluid py-3">
-        <h1 class="display-5 fw-bold">Помогите найти питомца</h1>
-        <p class="col-md-8 fs-4">Единая лента объявлений «Потеряшки» и «Находки». Публикуйте, фильтруйте и находите.</p>
-        <a href="{% url 'lost_and_found:listing_list' %}" class="btn btn-light btn-lg">Смотреть объявления</a>
+<section id="hero" class="hero dark-background">
+    <div class="container text-center">
+        <h2>Добро пожаловать в <span class="underlight">Поиск</span> домашних животных</h2>
+        <p>Единая лента объявлений «Потеряшки» и «Находки». Публикуйте, фильтруйте и находите.</p>
+        <a href="{% url 'lost_and_found:listing_list' %}" class="btn-get-started">Смотреть объявления</a>
     </div>
-</div>
+</section>
 
-<!-- ВИДЖЕТ 1: Счётчики (aggregate) -->
-<div class="row mb-4">
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h3 class="text-primary">{{ counters.total }}</h3>
-                <p class="text-muted mb-0">Всего объявлений</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h3 class="text-success">{{ counters.active }}</h3>
-                <p class="text-muted mb-0">Активных</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card text-center shadow-sm">
-            <div class="card-body">
-                <h3 class="text-danger">{{ counters.lost }}</h3>
-                <p class="text-muted mb-0">Потеряно</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ВИДЖЕТ 2: Последние объявления (queryset) -->
-<h4 class="mb-3">Последние объявления</h4>
-<div class="row mb-4">
-    {% for listing in latest_listings %}
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm h-100">
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <span class="badge {% if listing.listing_type == 'LOST' %}bg-danger{% else %}bg-success{% endif %} mb-2">
-                        {{ listing.get_listing_type_display }}
-                    </span>
-                    <h5 class="card-title">{{ listing.animal }}</h5>
-                    <p class="text-muted small"><i class="bi bi-geo-alt"></i> {{ listing.location }}</p>
-                    <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    <h3 class="text-primary fw-bold">{{ counters.total }}</h3>
+                    <p class="text-muted mb-0">Всего объявлений</p>
                 </div>
             </div>
         </div>
-    {% empty %}
-        <p>Объявлений нет.</p>
-    {% endfor %}
-</div>
-
-<!-- ВИДЖЕТ 3: Топ городов (annotate) -->
-<h4 class="mb-3">Топ-5 городов</h4>
-<div class="row mb-4">
-    <div class="col-md-6">
-        <ul class="list-group shadow-sm">
-            {% for city in top_cities %}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{ city.city }}
-                    <span class="badge bg-primary rounded-pill">{{ city.total }}</span>
-                </li>
-            {% endfor %}
-        </ul>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h3 class="text-success fw-bold">{{ counters.active }}</h3>
+                    <p class="text-muted mb-0">Активных</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h3 class="text-danger fw-bold">{{ counters.lost }}</h3>
+                    <p class="text-muted mb-0">Потеряно</p>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
 
-<!-- ПРОВЕРКА ПРАВ: Блок только для суперюзера -->
-{% if is_superuser %}
-<div class="alert alert-warning shadow-sm">
-    <h5 class="alert-heading"><i class="bi bi-shield-lock"></i> Вы вошли как Администратор!</h5>
-    <p class="mb-0">Вам доступна панель управления и модерация объявлений. Среднее кол-во фото на объявление: <strong>{{ avg_images.avg|floatformat:1 }}</strong></p>
+    <h4 class="mb-3">Последние объявления</h4>
+    <div class="row mb-4">
+        {% for listing in latest_listings %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100 border-0">
+                    <div class="card-body">
+                        <span class="badge {% if listing.listing_type == 'LOST' %}bg-danger{% else %}bg-success{% endif %} mb-2">
+                            {{ listing.get_listing_type_display }}
+                        </span>
+                        <h5 class="card-title">{{ listing.animal }}</h5>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ listing.location }}</p>
+                        <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p class="text-muted">Объявлений пока нет.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h4 class="mb-3">Топ-5 городов</h4>
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <ul class="list-group shadow-sm border-0">
+                {% for city in top_cities %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ city.city }}
+                        <span class="badge bg-primary rounded-pill">{{ city.total }}</span>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item">Нет данных</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    {% if is_superuser %}
+    <div class="alert alert-warning shadow-sm border-0 mt-4">
+        <h5 class="alert-heading"><i class="bi bi-shield-lock"></i> Вы вошли как Администратор!</h5>
+        <p class="mb-0">Вам доступна панель управления и модерация объявлений. Среднее кол-во фото на объявление: <strong>{{ avg_images.avg|floatformat:1 }}</strong></p>
+    </div>
+    {% endif %}
 </div>
-{% endif %}
 
 {% endblock %}

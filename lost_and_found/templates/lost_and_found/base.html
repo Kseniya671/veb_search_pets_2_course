@@ -1,26 +1,59 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'lost_and_found:home' %}">
-            <i class="bi bi-house-heart"></i> Поиск животных
-        </a>
-        <div class="navbar-nav ms-auto align-items-center">
-            <a class="nav-link" href="{% url 'lost_and_found:listing_list' %}">Объявления</a>
-            <a class="nav-link" href="{% url 'lost_and_found:statistics' %}">Статистика</a>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Поиск домашних животных{% endblock %}</title>
 
-            {% if user.is_authenticated %}
-                <span class="navbar-text me-3 text-white">
-                    <i class="bi bi-person-circle"></i> {{ user.username }}
-                </span>
-                {% if user.is_superuser %}
-                    <a class="btn btn-warning btn-sm me-2" href="/admin/">Админка</a>
-                {% endif %}
-                <form method="post" action="{% url 'logout' %}" class="d-inline">
-                    {% csrf_token %}
-                    <button class="btn btn-outline-light btn-sm">Выйти</button>
-                </form>
-            {% else %}
-                <a class="btn btn-outline-light btn-sm ms-3" href="{% url 'login' %}">Войти</a>
-            {% endif %}
+    <link href="{% static 'lost_and_found/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lost_and_found/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'lost_and_found/css/main.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+            <a href="{% url 'lost_and_found:home' %}" class="logo d-flex align-items-center text-decoration-none">
+                <h1 class="sitename text-white m-0">ПОИСК ЖИВОТНЫХ</h1>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="{% url 'lost_and_found:home' %}" class="active">Главная</a></li>
+                    <li><a href="{% url 'lost_and_found:listing_list' %}">Объявления</a></li>
+                    <li><a href="{% url 'lost_and_found:statistics' %}">Статистика</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li class="dropdown">
+                            <a href="#"><span>{{ user.username }}</span> <i class="bi bi-chevron-down"></i></a>
+                            <ul>
+                                {% if user.is_superuser %}
+                                    <li><a href="/admin/">Админка</a></li>
+                                {% endif %}
+                                <li>
+                                    <form method="post" action="{% url 'logout' %}" class="m-0 p-0">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-link nav-link text-start w-100 p-0 border-0">Выйти</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Войти</a></li>
+                    {% endif %}
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
         </div>
-    </div>
-</nav>
+    </header>
+
+    <main id="main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{% static 'lost_and_found/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'lost_and_found/js/main.js' %}"></script>
+</body>
+</html>
