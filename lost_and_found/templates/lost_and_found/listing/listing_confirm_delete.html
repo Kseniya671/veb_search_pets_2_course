@@ -1,0 +1,29 @@
+{% extends "lost_and_found/base.html" %}
+
+{% block title %}Удаление{% endblock %}
+
+{% block content %}
+<div style="height: 120px;"></div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white py-3 text-center">
+                    <h3 class="mb-0" style="color: white;">Удалить объявление?</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p>Вы уверены, что хотите удалить: <strong>{{ object.get_listing_type_display }}: {{ object.animal }}</strong>?</p>
+                    <p class="text-muted small">Это действие нельзя отменить.</p>
+                    
+                    <form method="post" class="d-flex justify-content-center gap-3 mt-4">
+                        {% csrf_token %}
+                        <a href="{% url 'lost_and_found:listing_list' %}" class="btn btn-secondary">Отмена</a>
+                        <button type="submit" class="btn btn-danger">Да, удалить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
