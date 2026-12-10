@@ -1,0 +1,60 @@
+{% extends "lost_and_found/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div style="height: 120px;"></div>
+
+<div class="container mb-5">
+    <div class="text-center mb-4">
+        <h2 style="font-size: 32px; color: #07467c; font-weight: 700;">Избранные объявления</h2>
+        <p class="text-muted">Здесь хранятся питомцы, которых вы сохранили.</p>
+    </div>
+
+    <div class="row">
+        {% for fav in favorites %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    
+                    {% with primary_image=fav.listing.images.first %}
+                        {% if primary_image and primary_image.image %}
+                            <img src="{{ primary_image.image.url }}" class="card-img-top" alt="{{ fav.listing.animal }}" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                    {% endwith %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'lost_and_found:listing_detail' fav.listing.id %}" class="text-decoration-none text-dark fw-bold">
+                                {{ fav.listing.get_listing_type_display }}: {{ fav.listing.animal }}
+                            </a>
+                        </h5>
+                        
+                        {% if fav.listing.listing_type == 'LOST' %}
+                            <span class="badge bg-danger mb-2">Потеряно</span>
+                        {% else %}
+                            <span class="badge bg-success mb-2">Найдено</span>
+                        {% endif %}
+
+                        <p class="card-text text-muted small mb-1">
+                            <i class="bi bi-geo-alt"></i> {{ fav.listing.location }}
+                        </p>
+                        <p class="text-muted small">
+                            <i class="bi bi-clock"></i> Добавлено: {{ fav.added_at|date:"d M Y" }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a href="{% url 'lost_and_found:listing_detail' fav.listing.id %}" class="btn btn-primary btn-sm w-100">
+                            Перейти к объявлению <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <div class="alert alert-info">У вас пока нет избранных объявлений.</div>
+                <a href="{% url 'lost_and_found:listing_list' %}" class="btn btn-primary mt-2">Перейти к ленте</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

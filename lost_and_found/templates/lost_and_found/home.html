@@ -13,11 +13,12 @@
 </section>
 
 <div class="container my-5">
-    <div class="row mb-4">
+
+    <div class="row mb-5">
         <div class="col-md-4">
             <div class="card text-center shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <h3 class="text-primary fw-bold">{{ counters.total }}</h3>
+                    <h3 class="text-primary fw-bold" style="font-size: 36px;">{{ counters.total }}</h3>
                     <p class="text-muted mb-0">Всего объявлений</p>
                 </div>
             </div>
@@ -25,7 +26,7 @@
         <div class="col-md-4">
             <div class="card text-center shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <h3 class="text-success fw-bold">{{ counters.active }}</h3>
+                    <h3 class="text-success fw-bold" style="font-size: 36px;">{{ counters.active }}</h3>
                     <p class="text-muted mb-0">Активных</p>
                 </div>
             </div>
@@ -33,24 +34,24 @@
         <div class="col-md-4">
             <div class="card text-center shadow-sm border-0 h-100">
                 <div class="card-body">
-                    <h3 class="text-danger fw-bold">{{ counters.lost }}</h3>
+                    <h3 class="text-danger fw-bold" style="font-size: 36px;">{{ counters.lost }}</h3>
                     <p class="text-muted mb-0">Потеряно</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <h4 class="mb-3">Последние объявления</h4>
-    <div class="row mb-4">
+    <h4 class="mb-3" style="color: #07467c; font-weight: 700;">Последние объявления</h4>
+    <div class="row mb-5">
         {% for listing in latest_listings %}
-            <div class="col-md-4 mb-3">
+            <div class="col-md-4 mb-4">
                 <div class="card shadow-sm h-100 border-0">
                     <div class="card-body">
                         <span class="badge {% if listing.listing_type == 'LOST' %}bg-danger{% else %}bg-success{% endif %} mb-2">
                             {{ listing.get_listing_type_display }}
                         </span>
-                        <h5 class="card-title">{{ listing.animal }}</h5>
-                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> {{ listing.location }}</p>
+                        <h5 class="card-title text-dark fw-bold" style="font-size: 18px;">{{ listing.animal }}</h5>
+                        <p class="text-muted small mb-3"><i class="bi bi-geo-alt"></i> {{ listing.location }}</p>
                         <a href="{% url 'lost_and_found:listing_detail' listing.id %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
                     </div>
                 </div>
@@ -62,7 +63,7 @@
         {% endfor %}
     </div>
 
-    <h4 class="mb-3">Топ-5 городов</h4>
+    <h4 class="mb-3" style="color: #07467c; font-weight: 700;">Топ-5 городов</h4>
     <div class="row mb-4">
         <div class="col-md-6">
             <ul class="list-group shadow-sm border-0">
@@ -84,6 +85,7 @@
         <p class="mb-0">Вам доступна панель управления и модерация объявлений. Среднее кол-во фото на объявление: <strong>{{ avg_images.avg|floatformat:1 }}</strong></p>
     </div>
     {% endif %}
+
 </div>
 
 {% endblock %}

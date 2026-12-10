@@ -5,12 +5,7 @@ from .models import UserProfile, AnimalSpecies, AnimalBreed, Location, Animal, L
 from import_export.admin import ExportActionModelAdmin
 from simple_history.admin import SimpleHistoryAdmin
 
-class UserProfileInline(admin.StackedInline):
-    model = UserProfile
-    can_delete = False
-
 class CustomUserAdmin(UserAdmin):
-    inlines = (UserProfileInline,)
     list_display = ('username', 'email', 'first_name', 'last_name', 'is_staff', 'get_phone')
 
     @admin.display(description='Телефон')
@@ -80,3 +75,8 @@ class LocationAdmin(admin.ModelAdmin):
 class FavoriteAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'listing', 'added_at')
     raw_id_fields = ('user', 'listing')
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'display_name', 'phone')
+    raw_id_fields = ('user',)

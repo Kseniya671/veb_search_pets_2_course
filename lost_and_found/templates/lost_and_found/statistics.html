@@ -4,55 +4,57 @@
 {% block title %}Статистика{% endblock %}
 
 {% block content %}
-<section class="section">
-    <div class="container">
-        <div class="section-title">
-            <h2>Дашборд статистики</h2>
-        </div>
+<div style="height: 100px;"></div>
 
-        <div class="row mb-4">
-            <div class="col-md-4">
-                <div class="card bg-primary text-white shadow-sm border-0 h-100">
-                    <div class="card-body">
-                        <h6 class="text-uppercase mb-2 text-white opacity-75">Всего объявлений</h6>
-                        <h2 class="mb-0 fw-bold text-white">{{ total_listings }}</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card bg-success text-white shadow-sm border-0 h-100">
-                    <div class="card-body">
-                        <h6 class="text-uppercase mb-2 text-white opacity-75">Активных сейчас</h6>
-                        <h2 class="mb-0 fw-bold text-white">{{ active_listings }}</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card bg-danger text-white shadow-sm border-0 h-100">
-                    <div class="card-body">
-                        <h6 class="text-uppercase mb-2 text-white opacity-75">Потеряно питомцев</h6>
-                        <h2 class="mb-0 fw-bold text-white">{{ lost_listings }}</h2>
-                    </div>
+<div class="container mb-5">
+    <!-- Заголовок по центру -->
+    <div class="mb-4 text-center">
+        <h2 style="font-size: 32px; color: #07467c; font-weight: 700;">Дашборд статистики</h2>
+    </div>
+
+    <div class="row mb-4">
+        <!-- Добавили text-center в card-body -->
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75" style="font-size: 14px;">Всего объявлений</h6>
+                    <h3 class="mb-0 fw-bold text-white" style="font-size: 36px;">{{ total_listings }}</h3>
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75" style="font-size: 14px;">Активных сейчас</h6>
+                    <h3 class="mb-0 fw-bold text-white" style="font-size: 36px;">{{ active_listings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-danger text-white shadow-sm border-0 h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-uppercase mb-2 text-white opacity-75" style="font-size: 14px;">Потеряно питомцев</h6>
+                    <h3 class="mb-0 fw-bold text-white" style="font-size: 36px;">{{ lost_listings }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card shadow-sm border-0">
-                    <div class="card-header bg-white py-3">
-                        <h5 class="m-0 fw-bold text-dark">Объявления по видам животных</h5>
-                    </div>
-                    <div class="card-body">
-                        <div style="height: 400px;">
-                            <canvas id="speciesChart"></canvas>
-                        </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="m-0 fw-bold text-dark" style="font-size: 18px;">Объявления по видам животных</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 400px;">
+                        <canvas id="speciesChart"></canvas>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>
 
 {{ labels|json_script:"labels" }}
 {{ data|json_script:"data" }}

@@ -9,6 +9,15 @@
     <link href="{% static 'lost_and_found/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'lost_and_found/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
     <link href="{% static 'lost_and_found/css/main.css' %}" rel="stylesheet">
+    
+    {% if request.resolver_match.url_name != 'home' %}
+    <style>
+        #header {
+            background-color: rgba(0, 78, 144, 0.95) !important;
+            box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    {% endif %}
 </head>
 <body>
 
@@ -20,14 +29,15 @@
 
             <nav id="navmenu" class="navmenu">
                 <ul>
-                    <li><a href="{% url 'lost_and_found:home' %}" class="active">Главная</a></li>
-                    <li><a href="{% url 'lost_and_found:listing_list' %}">Объявления</a></li>
-                    <li><a href="{% url 'lost_and_found:statistics' %}">Статистика</a></li>
+                    <li><a href="{% url 'lost_and_found:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Главная</a></li>
+                    <li><a href="{% url 'lost_and_found:listing_list' %}" class="{% if request.resolver_match.url_name == 'listing_list' %}active{% endif %}">Объявления</a></li>
+                    <li><a href="{% url 'lost_and_found:statistics' %}" class="{% if request.resolver_match.url_name == 'statistics' %}active{% endif %}">Статистика</a></li>
                     
                     {% if user.is_authenticated %}
                         <li class="dropdown">
                             <a href="#"><span>{{ user.username }}</span> <i class="bi bi-chevron-down"></i></a>
                             <ul>
+                                <li><a href="{% url 'lost_and_found:profile' %}">Личный кабинет</a></li>
                                 {% if user.is_superuser %}
                                     <li><a href="/admin/">Админка</a></li>
                                 {% endif %}

@@ -1,9 +1,9 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Count, Q, Avg
 from django.contrib.auth.decorators import login_required
-from .models import Listing, Location, AnimalSpecies, Animal
+from django.contrib import messages
+from .models import Listing, Location, AnimalSpecies, Favorite
 
-# 1. Лента объявлений (её не хватало)
 def listing_list(request):
     listings = Listing.published.all()
     return render(
@@ -12,7 +12,6 @@ def listing_list(request):
         {'listings': listings}
     )
 
-# 2. Детальная страница объявления
 def listing_detail(request, id):
     listing = get_object_or_404(
         Listing.published, 
@@ -24,30 +23,52 @@ def listing_detail(request, id):
         {'listing': listing}
     )
 
-# 3. Статистика (Дашборд)
+@login_required
+def toggle_favorite(request, listing_id):
+    listing = get_object_or_404(Listing, id=listing_id)
+    favorite, created = Favorite.objects.get_or_create(user=request.user, listing=listing)
+    
+    if not created:
+        favorite.delete()
+        messages.success(request, "Объявление удалено из избранного.")
+    else:
+        messages.success(request, "Объявление добавлено в избранное.")
+        
+    return redirect('lost_and_found:listing_detail', id=listing.id)
+
+@login_required
+def profile(request):
+    favorites = Favorite.objects.filter(user=request.user).select_related('listing', 'listing__animal', 'listing__location').order_by('-added_at')
+    return render(request, 'lost_and_found/profile.html', {'favorites': favorites})
+
 def statistics(request):
+    total_listings = Listing.objects.count()
+    active_listings = Listing.objects.filter(status='AC').count()
+    lost_listings = Listing.objects.filter(listing_type='LOST').count()
+    
     by_species = (
         AnimalSpecies.objects
         .annotate(total=Count('animalbreed__animal__listings'))
         .filter(total__gt=0)
         .order_by('-total')
     )
+    
     context = {
+        'total_listings': total_listings,
+        'active_listings': active_listings,
+        'lost_listings': lost_listings,
         'labels': [s.species_name for s in by_species],
         'data': [s.total for s in by_species],
     }
     return render(request, 'lost_and_found/statistics.html', context)
 
-# 4. Главная страница
 def home(request):
-    # Виджет: Счётчики (aggregate)
     counters = Listing.objects.aggregate(
         total=Count('id'),
         active=Count('id', filter=Q(status='AC')),
         lost=Count('id', filter=Q(listing_type='LOST'))
     )
 
-    # Виджет: Последние объявления (filter + exclude + select_related)
     latest_listings = (
         Listing.objects
         .filter(status='AC')
@@ -56,7 +77,6 @@ def home(request):
         .order_by('-created_at')[:6]
     )
 
-    # Виджет: Топ городов (annotate)
     top_cities = (
         Location.objects
         .annotate(total=Count('listing'))
