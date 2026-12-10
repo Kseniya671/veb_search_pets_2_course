@@ -2,26 +2,17 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Count, Q, Avg
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.views.generic import CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
 from .models import Listing, Location, AnimalSpecies, Favorite
 
 def listing_list(request):
     listings = Listing.published.all()
-    return render(
-        request, 
-        'lost_and_found/listing/list.html', 
-        {'listings': listings}
-    )
+    return render(request, 'lost_and_found/listing/list.html', {'listings': listings})
 
 def listing_detail(request, id):
-    listing = get_object_or_404(
-        Listing.published, 
-        id=id
-    )
-    return render(
-        request, 
-        'lost_and_found/listing/detail.html', 
-        {'listing': listing}
-    )
+    listing = get_object_or_404(Listing.published, id=id)
+    return render(request, 'lost_and_found/listing/detail.html', {'listing': listing})
 
 @login_required
 def toggle_favorite(request, listing_id):
@@ -94,3 +85,27 @@ def home(request):
         'is_superuser': request.user.is_authenticated and request.user.is_superuser,
     }
     return render(request, 'lost_and_found/home.html', context)
+
+# создание объявления
+class ListingCreateView(CreateView):
+    model = Listing
+    template_name = 'lost_and_found/listing/listing_form.html'
+    fields = ['listing_type', 'animal', 'location', 'description', 'event_date', 'status']
+    success_url = reverse_lazy('lost_and_found:listing_list')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+# редактирование
+class ListingUpdateView(UpdateView):
+    model = Listing
+    template_name = 'lost_and_found/listing/listing_form.html'
+    fields = ['listing_type', 'animal', 'location', 'description', 'event_date', 'status']
+    success_url = reverse_lazy('lost_and_found:listing_list')
+
+# удаление
+class ListingDeleteView(DeleteView):
+    model = Listing
+    template_name = 'lost_and_found/listing/listing_confirm_delete.html'
+    success_url = reverse_lazy('lost_and_found:listing_list')
